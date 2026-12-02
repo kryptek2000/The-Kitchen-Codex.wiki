@@ -1,8 +1,33 @@
+**Start here**
+
 - [[Home]]
 - [[Getting Started]]
+
+**The workspace**
+
 - [[The Kitchen Codex Vault]]
+- [[Everyday Cooking]]
 - [[Nutrition]]
-- [[Roadmap]]
+
+**Intelligence**
+
+- [[SHISO]]
+- [[Kitchen Intelligence]]
+
+**Your data**
+
+- [[Personalization and Data]]
+
+**Help**
+
 - [[FAQ]]
+- [[Troubleshooting]]
+
+**Project**
+
+- [[Roadmap]]
+- [[Developers]]
+
 ---
-[Main repository](https://github.com/kryptek2000/The-Kitchen-Codex) · [Website](https://kitchencodex.app)
+
+[Repository](https://github.com/kryptek2000/The-Kitchen-Codex) · [Website](https://kitchencodex.app) · [Releases](https://github.com/kryptek2000/The-Kitchen-Codex/releases)

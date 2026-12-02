@@ -1,57 +1,150 @@
-# 🗺️ Roadmap
+# Roadmap
 
-This is a **public, high-level** view of where The Kitchen Codex is going.
+This is a public, high-level view of where The Kitchen Codex is going. It is not
+a schedule, a commitment or a promise of dates.
 
-> It is not a schedule, not a commitment, and not a promise of dates. We are
-> exploring several of these areas, and the shape of the product may well change
-> as we learn what people actually want.
+> **Current release:** **v0.9.0**. The next flagship objective is **The Kitchen
+> Codex v1.0.0 — Signature Edition**, which is planned and **not released**.
+> Current `main` contains work that is newer than v0.9.0.
 
-## ✅ Available / Core Direction
+## Status vocabulary
 
-These are the parts of the product that exist today and that we intend to keep
-strengthening:
+The project uses precise status language. These are not interchangeable:
 
-| Area | What it does |
+| Status | Meaning |
 |---|---|
-| 📖 **Recipe management** | Create, edit, organize, and search your recipes |
-| 🌐 **Recipe web importing** | Bring recipes in from the web without retyping |
-| 🗓️ **Meal planning** | Build a week of meals from recipes you already have |
-| 🛒 **Shopping lists** | Turn a meal plan into a categorized grocery list |
-| ⏱️ **Cooking mode and timers** | A focused, step-by-step cooking experience |
-| 🔍 **Search, filtering, and favorites** | Find the right recipe quickly |
-| 📦 **Recipe Vault workflow** | Your recipes, on your machine, in your control |
-| 🧮 **Basic nutrition** | Deterministic nutrition with provenance and confidence |
+| **Published** | Available in a tagged release. |
+| **Current `main`** | Merged and verified in the repository, not necessarily released. |
+| **Owner-accepted** | Exercised in the owner's native environment; not a public distribution claim. |
+| **Development** | Present but still subject to audit, acceptance or release gating. |
+| **Future / conditional** | Direction only; no shipping promise. |
 
-## 🔭 In Development / Exploring
+Uncommitted work is never described as shipped, merged or on `main`.
 
-We are exploring these areas. Planned direction includes them, but everything
-here is **subject to change**.
+## Published: v0.9.0
 
-| Area | What we're exploring |
-|---|---|
-| 🤖 **AI Advanced Nutrition** | AI-assisted interpretation of difficult recipe wording, with deterministic systems retaining authority over validation, calculation, and provenance — see [[Nutrition]] |
-| 🗂️ **Collections** | Ways to group recipes beyond simple tags |
-| 🧂 **Spice Rack** | Managing the seasonings and staples you actually keep |
-| 🔄 **Ingredient substitutions** | Helping you adapt a recipe to what you have |
-| ⏲️ **Improved cooking timers** | Smoother multi-step timing while cooking |
-| 🍲 **Leftover-aware suggestions** | Using what you already cooked to plan the next meal |
-| ☁️ **Additional storage and sync** | More ways to reach your Vault, beyond the local folder workflow available today |
-| 📱 **Mobile-focused experiences** | Cooking from a phone or tablet in the kitchen |
-| 📈 **Nutrition tracking** | Understanding your nutrition over time, not just per recipe |
+The current public release includes:
 
-## 🤔 How to read this page
+- **Explicit AI recipe images** — deliberate, priced, confirmed generation; no
+  automatic calls and no silent fallback.
+- **Verified-free recipe generation** — editable drafts from models verified for
+  the recipe task, not merely for text.
+- **Licensed representative images** — Openverse/Wikimedia search under a closed
+  reusable-license allowlist, with attribution and local protected thumbnails.
+- **Nutrition safety repair** — no fabricated algorithmic nutrition authority;
+  untrusted machine nutrition is not saved automatically.
+- **Core workspace** — Recipe Vault, web import, Meal Planner, Shopping List,
+  Cooking Mode, scaling, Recipe Card Studio and deterministic Basic Nutrition.
+- **AI Studio and BYOK** — provider/model selection and session-scoped
+  credentials.
 
-We don't publish dates or internal milestones here on purpose. Public roadmaps
-age badly when they're specific, and we'd rather tell you honestly what we're
-working toward than give you a date we might miss.
+Published release notes are in
+[`CHANGELOG.md`](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/CHANGELOG.md).
 
-Feature priorities shift as the product matures and as we learn from real
-kitchens.
+## Current `main` — ahead of v0.9.0
+
+These capabilities are merged and verified on current `main`, but they are **not
+part of the published v0.9.0 release**:
+
+- **Signature Edition design** — Botanical Precision palettes, editorial
+  typography, the Signature Nine starter collection and responsive Vault
+  surfaces.
+- **SHISO Chat and Create** — one companion across conversation and recipe
+  creation, with bounded device-local history and explicit save authorization.
+- **Native Electron desktop foundation** — a thin secure shell, context-isolated
+  preload, descriptor-relative native Vault helper and managed My Recipe Vault.
+- **Advanced Nutrition** — authenticated USDA review, deterministic calculation,
+  manual Apply/Save by default and an optional scoped standing nutrition
+  authorization.
+- **Personal ratings** — 1–5, stored with the recipe, never a community average.
+- **Experimental Heart voice** — optional local read-aloud in Cooking Mode.
+- **Security hardening** — SEC-1 runtime authority, stricter CSP, IPv6 SSRF
+  hardening and authenticated image relay.
+
+Merged and CI-tested does not mean publicly released, independently deployed or
+visually accepted by the Product Owner.
+
+## Next flagship objective: v1.0.0
+
+**The Kitchen Codex v1.0.0 — Signature Edition** is the Product Owner-approved
+next major public release target.
+
+It is:
+
+- **planned**, not released;
+- **not dated**;
+- **not a public installer announcement**;
+- **not a promise that every current `main` feature ships in that release**.
+
+Release authority remains with the Product Owner.
+
+## Established capabilities
+
+These are the capabilities the product is building on:
+
+- Native desktop foundation with a secure local Vault.
+- Unified Recipe Vault with Markdown/YAML storage and optional Obsidian
+  compatibility.
+- Signature Edition design system and responsive surfaces.
+- Recipe creation, web/text import, favorites, ratings, scaling and durable
+  writes.
+- Meal planning and categorized shopping lists.
+- Cooking Mode with per-step timers and a finished-state presentation.
+- SHISO Chat/Create with recipe and nutrition tools.
+- AI Studio with provider/model selection, capability visibility and connection
+  diagnostics.
+- Basic Nutrition and the Advanced Nutrition development path.
+- Session-only and encrypted desktop credential storage.
+- Security hardening across runtime authority, authentication, SSRF, CSP, rate
+  limits and Vault write confinement.
+
+## Current development priorities
+
+- **Repository modernization** — clear product documentation, contributor
+  guidance and discoverable architecture.
+- **Architectural simplification** — dependency direction, conversation
+  lifecycle ownership and maintainable composition boundaries.
+- **SHISO conversation lifecycle consolidation** — one authoritative lifecycle
+  across Chat and Create.
+- **Advanced Nutrition intelligence and usability** — broader real-world
+  ingredient review, clearer provenance and safer Apply flows.
+- **SHISO and AI Studio refinement** — provider reliability, capability clarity
+  and a coherent companion experience.
+- **Flagship product polish** — editorial consistency, accessibility,
+  responsive behavior and cooking-focused details.
+- **Native distribution readiness** — packaging, prerequisites, install
+  experience and release controls for supported platforms.
+
+## Future or conditional direction
+
+These are directions under consideration, not commitments:
+
+- Collections refinement for named groups, cuisines and dietary collections.
+- Spice Rack inventory and seasoning-aware planning.
+- Additional supported platforms, including a mobile/PWA companion.
+- Optional future integrations and capture sources.
+- Commercial distribution, subscription packaging and hosted services, subject
+  to product, provider and licensing readiness.
+
+## Out of current scope
+
+- Kitchen Codex Cloud or cloud synchronization.
+- A public multi-user hosted service.
+- Released mobile applications.
+- Unlimited or free AI usage.
+- Community ratings or fabricated aggregate data.
+- Automatic paid image or AI operations.
+
+## How to read this page
+
+The project does not publish internal milestone dates here on purpose. Public
+roadmaps age badly when they are specific, and the shape of the product changes
+as real kitchens teach us what matters.
+
+For exact released behavior, use the latest release and the changelog. For
+implementation facts, use the repository documentation. For the friendly guide,
+stay here.
 
 ---
 
-*← [[Home]] · [[Getting Started]] · [[The Kitchen Codex Vault]] · [[Nutrition]] · [[FAQ]]*
-
----
-
-Roadmap items are subject to change as the product evolves.
+**Related:** [[Home]] · [[Developers]] · [[FAQ]]

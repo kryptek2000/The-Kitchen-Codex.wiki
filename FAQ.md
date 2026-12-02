@@ -1,120 +1,198 @@
-# ❓ Frequently Asked Questions
+# Frequently Asked Questions
 
-## 🍳 What is The Kitchen Codex?
+Short answers to the questions people ask most. Follow the links for the full
+story.
 
-The Kitchen Codex is a local-first recipe, cooking, meal-planning, and nutrition
-workspace built around your personal Recipe Vault. It helps you collect recipes,
-organize them, plan meals, build shopping lists, and cook — while keeping your
-recipes under your own control.
+## Getting started
 
-Start with [[Home]] for an overview, or [[Getting Started]] to get going.
+### What is The Kitchen Codex?
 
-## 🧩 Is The Kitchen Codex only for Obsidian?
+A standalone, local-first recipe vault and cooking workspace. It helps you keep
+recipes in **My Recipe Vault**, plan the week, build shopping lists, cook with a
+focused Cooking Mode, understand nutrition, and work with **SHISO**, an optional
+AI companion.
 
-**No.** It is a standalone product.
+Start with [[Getting Started]].
 
-Obsidian-compatible recipe storage may be one way users work with their Vault,
-but the product is not intended to require Obsidian.
+### Do I need Obsidian?
 
-The recipe format is ordinary portable text, which is convenient because tools
-like Obsidian can also read it — but that's a compatibility benefit, not a
-dependency. See [[The Kitchen Codex Vault]].
+**No.** The Kitchen Codex is a standalone product. It uses portable Markdown and
+YAML, so an existing Obsidian recipe folder can be connected without migration,
+but Obsidian is not required. See [[The Kitchen Codex Vault]].
 
-## 📦 What is a Recipe Vault?
+### Is there a public installer or mobile app?
 
-A Recipe Vault is the collection of recipes and related cooking data that The
-Kitchen Codex works with — in practice, a folder on your own machine holding
-your recipe files.
+**Not yet.** The published release is **v0.9.0**. Native Linux development
+builds are produced from source and owner-accepted, but no public desktop
+installer or download is currently offered. Windows, macOS, mobile and hosted
+distributions are not currently offered.
 
-| | |
-|---|---|
-| **Local-first** | It lives on your machine, in your storage. |
-| **Portable** | Plain text files you can read and reorganize anywhere. |
-| **User-controlled** | You decide what goes in, what comes out, and what's shared. |
+### Is The Kitchen Codex free?
 
-Full explanation on [[The Kitchen Codex Vault]].
+The source code is MIT-licensed. AI provider usage is separate and may cost
+money; the project does not provide unlimited or free AI usage. See
+[[Kitchen Intelligence]].
 
-## 🌐 Can I import recipes from websites?
+### Does it work offline?
 
-**Yes.** The Kitchen Codex can import recipes from the web, and you can also
-create recipes manually.
+Core recipe management, Meal Planner, Shopping List, Cooking Mode and Basic
+Nutrition work locally. Web import, AI features and licensed image search need a
+network and, for AI, a configured provider.
 
-Two honest caveats about importing:
+## Vault and data
 
-- **Extraction quality varies by site.** Well-structured recipe pages work best;
-  some sites make it harder to pull ingredients and steps apart cleanly.
-- **The Kitchen Codex does not guess.** If a source page doesn't state the
-  servings, cook time, or an ingredient amount, the imported recipe won't invent
-  one.
+### Where are my recipes stored?
 
-Imported recipes are yours to review and edit before you rely on them.
+In a folder you choose, as Markdown files with YAML frontmatter. In the native
+app, the managed Vault is:
 
-## 🤖 Does The Kitchen Codex use AI?
+```
+<Documents>/The Kitchen Codex/My Recipe Vault
+```
 
-**Yes, for optional assistance where supported.** You can use the core recipe
-features without it.
+You can also connect an existing folder. See [[The Kitchen Codex Vault]].
 
-The division of responsibility matters more than the presence of AI:
+### What happens when I save a starter recipe?
 
-- **AI assists interpretation** — it helps read and understand difficult or
-  ambiguous recipe wording.
-- **Deterministic systems retain authority** over nutrition validation and
-  calculation. They decide whether a result is acceptable, what the arithmetic
-  is, where the data came from, and what may be written to your Vault.
-- **You remain in control** — nothing is silently saved or changed on your
-  behalf.
+On current `main`, the Signature Nine starters are read-only templates. **Save
+to My Vault** creates an editable personal copy. The original is not modified,
+and saving the same starter again is detected rather than silently duplicating
+or overwriting.
 
-See [[Nutrition]] for the details.
+### Can I edit the Markdown directly?
 
-## 🚫 Does AI invent my nutrition data?
+Yes. The files are ordinary Markdown and YAML. The app does not detect external
+edits made while it is running, so avoid editing the same recipe in two places
+at once.
 
-**No — and it is built so it can't pass an estimate off as a fact.**
+### Is there cloud sync?
 
-When AI helps interpret a recipe, its output is an *input* to a deterministic
-process, not the final authority. Validation, authenticated nutrition data, the
-calculations, the provenance, and the persistence rules all stay with
-deterministic, verifiable systems.
+No. Cloud synchronization is not part of the current product. You can place a
+Vault in a third-party sync folder, but that service's conflict handling is
+outside The Kitchen Codex.
 
-An AI-generated estimate is **not** the same thing as authenticated USDA data,
-and it is never presented as though it were. Estimates and AI-assisted
-interpretations remain **visibly distinct** from authoritative evidence, so you
-can always tell which is which.
+### How do I back up my collection?
 
-## ⚕️ Is nutrition information medical advice?
+Copy the Vault folder. Recipes, images, the meal plan and the shopping list are
+all ordinary files. No database export is required.
 
-**No.** Nutrition information in The Kitchen Codex is informational only and is
-not medical advice.
+## SHISO and AI
 
-It shouldn't be used to diagnose, treat, or manage a health condition. Please
-consult a qualified professional for advice about your health.
+### What is SHISO?
 
-## 🔐 Does The Kitchen Codex own my recipes?
+The intelligent culinary companion. **Chat with SHISO** helps with recipes,
+cooking questions and nutrition review. **Create with SHISO** turns an idea into
+an editable recipe draft. See [[SHISO]].
 
-The Kitchen Codex is designed around user-controlled, portable recipe data.
+### Is SHISO in v0.9.0?
 
-Your recipes are stored as ordinary text files in a folder you control, and
-you're welcome to export them and use them with other tools.
+**No.** SHISO is on current `main` and in native development builds. Published
+v0.9.0 predates it; v0.9.0 users may see the earlier Ask My Kitchen surface.
 
-> Beyond that, the repository's own license and policy documents are the
-> authoritative statements about terms — see the
-> [main repository](https://github.com/kryptek2000/The-Kitchen-Codex) for those.
+### Does AI write to my Vault automatically?
 
-## 🚧 Is The Kitchen Codex finished?
+No, not by default. Recipe edits, image operations and saves are explicit-Save
+workflows. Advanced Nutrition has one narrow exception: a user may explicitly
+enable a scoped, revocable standing nutrition authorization for eligible
+analyzed results. See [[Nutrition]].
 
-The project is actively developed and the Wiki will evolve with it.
+### Does AI invent nutrition data?
 
-Some core workflows are solid and usable today. Other areas — most notably
-[[Nutrition|AI Advanced Nutrition]] — are still in development. The [[Roadmap]]
-page gives a broad, non-binding view of where things are headed, and we'd rather
-tell you what's real now than promise dates we might miss.
+No. Basic Nutrition is deterministic and local. Advanced Nutrition may use AI to
+interpret difficult wording, but authenticated USDA data, validation,
+calculation, provenance and persistence remain deterministic. Estimates are
+labelled and never presented as USDA facts.
 
-## ❓ Something not covered here?
+### Why is AI unavailable?
 
-The [main repository](https://github.com/kryptek2000/The-Kitchen-Codex) holds
-the detailed engineering documentation, and is the source of truth for how the
-system actually behaves. This Wiki is the approachable guide for using the
-product.
+Common reasons:
+
+- No provider credential is configured.
+- The selected model is not verified for that task.
+- The provider quota, rate limit or connection failed.
+- The deployment protects AI endpoints with `AI_ENDPOINT_TOKEN`, and the
+  browser client cannot attach the bearer token.
+- A ChatGPT-plan connection is disconnected, expired, unentitled, or secure
+  storage is unavailable.
+
+See [[Troubleshooting]].
+
+### Can I use my ChatGPT subscription?
+
+On the native desktop app, an optional **Sign in with ChatGPT** connection is
+available on current `main`. It is experimental, disabled by default, separate
+from an OpenAI API key and subject to provider eligibility. It fails closed
+rather than falling back to paid API usage. See [[Kitchen Intelligence]].
+
+## Nutrition
+
+### What is the difference between Basic and Advanced Nutrition?
+
+**Basic** is deterministic, local and AI-free, built on a pinned USDA catalog.
+**Advanced** adds a review/edit workspace for difficult ingredient wording,
+portions and unresolved matches. Advanced is a development capability on current
+`main`, not part of published v0.9.0. See [[Nutrition]].
+
+### Is nutrition information medical advice?
+
+**No.** It is informational only. Do not use it to diagnose, treat or manage a
+health condition. Consult a qualified professional for health advice.
+
+### Why does a recipe show partial nutrition?
+
+Because some ingredient lines could not be resolved confidently. The app keeps
+resolved, qualitative and unresolved lines distinguishable and never presents a
+partial subtotal as a complete recipe total.
+
+## Cooking and personalization
+
+### Does Cooking Mode have timers?
+
+Yes. Cooking Mode supports per-step timers and custom timers. Current `main` also
+adds optional read-aloud; the native Heart voice is experimental and disabled by
+default. See [[Everyday Cooking]].
+
+### Are ratings community averages?
+
+No. Ratings are personal, 1–5, stored with the recipe. The app does not fabricate
+community ratings or aggregate opinions.
+
+### Can I print a recipe?
+
+Yes. Recipe Card Studio supports four card themes, PNG download, browser print
+and Markdown download. See [[Everyday Cooking]].
+
+### Can I change the theme?
+
+Yes. The app includes Obsidian Dark, Warm Parchment, Nordic Sage and The Blood
+Moon. See [[Personalization and Data]].
+
+## Project and help
+
+### Is v1.0.0 released?
+
+**No.** **The Kitchen Codex v1.0.0 — Signature Edition** is the planned next
+flagship release objective. It is not released, and no date is announced. See
+[[Roadmap]].
+
+### How do I report a bug?
+
+Use the repository's issue tracker with the bug report template. Include the
+version or build commit, operating system, runtime, reproduction steps and
+sanitized logs. Never include API keys, private recipes or Vault contents.
+
+### How do I report a security issue?
+
+Do **not** open a public issue. Use the private advisory flow:
+
+<https://github.com/kryptek2000/The-Kitchen-Codex/security/advisories/new>
+
+### How can I contribute?
+
+Start with the repository's
+[`CONTRIBUTING.md`](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/CONTRIBUTING.md)
+and [[Developers]].
 
 ---
 
-*← [[Home]] · [[Getting Started]] · [[The Kitchen Codex Vault]] · [[Nutrition]] · [[Roadmap]]*
+**Still stuck?** See [[Troubleshooting]].

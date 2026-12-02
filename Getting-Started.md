@@ -1,76 +1,181 @@
-# 🚀 Getting Started
+# Getting Started
 
-New here? This page is the short version. Everything below works without any
-account setup, and you can be cooking in a few minutes.
+New here? This page is the short path from a clean machine to your first cooked
+recipe. Everything below works without an account. AI is optional.
 
-## 📋 The basic workflow
+> **Before you begin:** The published release is **v0.9.0**. Current `main`
+> includes newer Signature Edition, SHISO and native desktop work. There is
+> **no public desktop installer** yet. You can run the web app from source, or
+> build the native Linux development app from source.
 
-1. **Open The Kitchen Codex.** The app runs on your own machine, so your recipe
-   data stays close to you.
-2. **Connect or create your Recipe Vault.** Point the app at a folder of recipe
-   files, or import recipe files into one.
-3. **Add recipes manually or import them from the web.** Write a recipe
-   yourself, or bring one in from a supported recipe page.
-4. **Browse and search.** Look through your recipes in a card grid or a sortable
-   table, and filter down to what you feel like cooking tonight.
-5. **Cook, plan, shop, and check nutrition.** Use your recipes for meal
-   planning, shopping lists, cooking mode, and nutrition information.
+## Choose how to run it
 
-> 💡 New to the Vault idea? [[The Kitchen Codex Vault]] explains it in plain
-> language.
-
-## 📂 Connecting your Vault
-
-The Kitchen Codex currently offers two ways to get your recipes in:
-
-| Method | How it works | Good for |
+| Path | Best for | What you need |
 |---|---|---|
-| **Connect a folder** | Choose a local folder and grant access, so edits and new recipes are written straight to your files. | An existing collection you keep editing elsewhere |
-| **Drag and drop** | Drag recipe files — or a whole folder of them — into the app to import and parse them. | A quick one-time import |
+| **Web app from source** | Trying the product quickly, development, Chromium-based browsing | Git, Bun, a current Chromium browser for folder access |
+| **Native Linux development build** | A real local Vault, native folder picker, desktop integration | Git, Bun, a C++17 compiler, Node N-API headers, Linux `openat2.h` headers |
+| **Existing Obsidian vault** | Reusing Markdown recipes you already own | A writable folder of Markdown recipe notes; Obsidian itself is optional |
 
-> **Note:** folder connection currently relies on a browser feature available in
-> Chromium-based browsers such as Chrome, Edge, Brave, and Arc.
+Windows, macOS, mobile and hosted distributions are **not currently offered**.
 
-Recipes are stored as ordinary text files with structured information at the
-top, so they stay readable and usable with other tools. You can read more in
-[[The Kitchen Codex Vault]].
+## Run the web app from source
 
-## 🌐 Importing a recipe from the web
+**Requirements:** Git, [Bun](https://bun.sh/), and a current Node-compatible
+runtime.
 
-Paste the address of a recipe page into the importer and The Kitchen Codex will
-extract what it can — the title, ingredients, steps, times, and servings.
+```bash
+git clone https://github.com/kryptek2000/The-Kitchen-Codex.git
+cd The-Kitchen-Codex
+bun install --frozen-lockfile
+cp .env.example .env    # optional: review AI/provider settings
+bun run dev
+```
 
-Two honest expectations:
+Open <http://localhost:3000>.
 
-- **Extraction quality varies by site.** Well-formed recipe pages work best.
-- **The Kitchen Codex does not fill gaps by guessing.** If a recipe page doesn't
-  state the servings or the cook time, neither will the imported recipe.
+In a supported Chromium-based browser — Chrome, Edge, Brave or Arc — choose
+**Connect Vault → Select Vault Directory** to grant local folder access through
+the File System Access API.
 
-> It's better to leave a blank than to invent a number. You can always fill in
-> the gaps yourself, and you always review an import before relying on it.
+> Firefox and Safari do not provide the same writable folder-access workflow.
+> You can still use the read-only folder upload described below.
 
-## 🍳 While you're in the app
+## Build the native Linux app
 
-A few things worth knowing as you go:
+Native packaging is a development workflow today, **not a public installer**.
 
-- **Favorites and filters** help you narrow a large Vault down to tonight.
-- **Scaling** lets you adjust a recipe up or down, with ingredient amounts and
-  nutrition figures following along.
-- **Cooking mode** gives you a clean, step-by-step view with timers for steps
-  that mention a duration.
-- **Meal planning and shopping lists** turn a week of recipes into a plan and a
-  grocery run.
-- **Nutrition** is available per recipe, with a deeper AI-assisted mode still
-  under development — see [[Nutrition]].
+Prerequisites:
 
-## 🧭 Where to go next
+- a C++17 compiler (`g++` by default, or `CXX`);
+- Node N-API headers containing `node_api.h`;
+- Linux headers containing `openat2.h` (usually `linux-libc-dev`).
 
-| Page | Why read it |
+```bash
+bun install --frozen-lockfile
+bun run build
+bun run build:desktop:native
+bun run desktop:package
+./desktop-dist/TheKitchenCodex-linux-x64/TheKitchenCodex
+```
+
+The native Vault helper is platform- and architecture-specific and is generated
+during the build. See the repository's
+[desktop guide](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/desktop/README.md)
+for the security boundary and packaging details.
+
+## First launch: starter collection or your own Vault
+
+On current `main`, The Kitchen Codex can show the **Signature Nine** starter
+collection before you connect anything. These are read-only templates: you can
+browse, scale and cook from them, but edits require a personal copy.
+
+There are three common starting points:
+
+### 1. Start with the managed desktop Vault
+
+In the native app, your first save creates the managed Vault:
+
+```
+<Documents>/The Kitchen Codex/My Recipe Vault
+```
+
+The nine starter recipes are seeded there once when that Vault is created. Your
+own recipe is then written through the same canonical save path.
+
+### 2. Connect an existing folder
+
+Use **Connect Vault → Live Directory Sync** in the native app, or **Select Vault
+Directory** in a Chromium browser. The app reads the folder in place and writes
+changes back to your files.
+
+Existing Vaults are **not** automatically seeded or migrated. You can save an
+individual starter recipe, or use the optional **Add the Signature Nine** action
+if you want the collection in that Vault. Existing files are not overwritten.
+
+### 3. Import a folder read-only
+
+You can drop a recipe folder, or choose files, in the Vault connection screen.
+This creates a **read-only session import**: recipes, notes, `Meal Plan.md` and
+`Shopping List.md` are read into the app, but nothing is written to disk.
+
+To save durably, connect a writable Vault folder first.
+
+> 💡 New to the Vault idea? [[The Kitchen Codex Vault]] explains the storage
+> model, the file layout and what "portable" actually means.
+
+## Add your first recipe
+
+You have three routes:
+
+| Route | How it works |
 |---|---|
-| [[The Kitchen Codex Vault]] | Understand your data and how portable it is |
-| [[Nutrition]] | How nutrition information is produced and labelled |
-| [[FAQ]] | Common questions, including where your recipes actually live |
+| **Save a starter recipe** | Open a Signature Nine recipe and choose **Save to My Vault**. You get an editable personal copy; the original stays read-only. |
+| **Create a note** | Choose **New Recipe Note** and write the recipe yourself. |
+| **Import from the web** | Choose **Grab from Web**, paste a recipe URL, or paste recipe text/HTML when a site blocks automated access. |
+
+### What importing does — and does not do
+
+The grabber extracts what it can: title, ingredients, steps, times and servings.
+Extraction quality varies by site. Well-structured recipe pages work best; some
+sites actively make automated reading difficult.
+
+The Kitchen Codex **does not fill gaps by guessing**. If the source page does
+not state the servings or cook time, the imported recipe will not invent one.
+You review the result before saving.
+
+> It is better to leave a field blank than to make up a number. You can always
+> complete it yourself.
+
+## Find, cook and plan
+
+- **Search and filter** by ingredient, cuisine, course, difficulty, time and
+  tags.
+- **Favorites** keep the recipes you return to close at hand.
+- **Ratings** (current `main`) are personal, 1–5, and are never presented as a
+  community average.
+- **Scaling** adjusts servings while preserving the recipe's underlying
+  measurements; nutrition figures follow where available.
+- **Cooking Mode** gives you a large-type, step-by-step surface with per-step
+  timers and a finished-state view.
+- **Meal Planner** fills a seven-day week for breakfast, lunch and dinner.
+- **Shopping List** turns planned meals into a categorized grocery list.
+- **Recipe Card Studio** composes a printable card as PNG, print output or
+  Markdown.
+
+See [[Everyday Cooking]] for the full workflow.
+
+## Set up AI — only if you want it
+
+AI is optional. Core recipe management, Meal Planner, Shopping List, Cooking
+Mode and Basic Nutrition work without it.
+
+If you want SHISO, recipe generation, nutrition analysis or AI images:
+
+1. Open **AI Studio**.
+2. Choose a text provider and model, and add a provider credential.
+3. Review the capability and pricing information before running a paid action.
+4. Keep in mind that provider usage is billed by the provider, not by The
+   Kitchen Codex.
+
+See [[Kitchen Intelligence]] for providers, credentials and costs, and
+[[SHISO]] for the companion experience.
+
+> **Public deployment note:** AI endpoints can be protected by
+> `AI_ENDPOINT_TOKEN`. The current browser client does not attach that bearer
+> token, so protected public browser AI calls fail closed. Local development and
+> the native desktop path are the supported AI configurations today.
+
+## A quick reality check
+
+| Question | Answer |
+|---|---|
+| Do I need an account? | No, not for local recipe management. |
+| Do I need Obsidian? | No. It is an optional compatibility path. |
+| Does it work offline? | Core recipe, planning, cooking and Basic Nutrition work locally. Web import and AI need a network and provider. |
+| Is there a public installer? | Not yet. Native Linux builds are produced from source. |
+| Is v1.0.0 out? | No. It is the planned next flagship objective, with no announced date. |
 
 ---
 
-*← [[Home]] · [[The Kitchen Codex Vault]] · [[Nutrition]] · [[Roadmap]] · [[FAQ]]*
+**Next:** [[The Kitchen Codex Vault]] · [[Everyday Cooking]] · [[SHISO]] ·
+[[FAQ]]
