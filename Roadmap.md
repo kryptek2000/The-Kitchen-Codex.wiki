@@ -66,7 +66,10 @@ part of the published v0.9.0 release**:
   manual Apply/Save by default and an optional scoped standing nutrition
   authorization. When enabled, eligible analyzed nutrition can be applied and
   persisted without a separate per-result Apply or Save, subject to validation,
-  conflict, stale-state, revocation and do-not-save constraints.
+  conflict, stale-state, revocation and do-not-save constraints. In the current
+  development build, that save can include pending ingredient edits from a
+  shared working copy; review the complete working recipe before enabling it or
+  choosing Save.
 - **Personal ratings** — 1–5, stored with the recipe, never a community average.
 - **Experimental Heart voice** — optional local read-aloud in Cooking Mode.
 - **Security hardening** — SEC-1 runtime authority, stricter CSP, IPv6 SSRF

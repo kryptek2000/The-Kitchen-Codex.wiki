@@ -47,12 +47,15 @@ Important boundaries:
   them to the renderer or write them into a Vault.
 - **SSRF protection is mandatory.** Web import and image fetch paths use DNS
   pinning, private/loopback/metadata blocking and redirect validation.
-- **Explicit saves by default.** Recipe and image writes are explicit. Nutrition
-  is manual by default; the scoped standing nutrition authorization is the only
-  standing write exception. When enabled, eligible analyzed nutrition can be
-  applied and persisted without a separate per-result Apply or Save, subject to
-  validation, unresolved-choice, conflict, stale-state, revocation and
-  do-not-save constraints.
+- **Explicit saves by default.** Normal recipe and image writes are explicit.
+  Nutrition is manual by default; the scoped standing nutrition authorization is
+  the only standing write exception. When enabled, eligible analyzed nutrition
+  can be applied and persisted without a separate per-result Apply or Save,
+  subject to validation, unresolved-choice, conflict, stale-state, revocation
+  and do-not-save constraints. In the current development build, Advanced
+  Nutrition can operate on a shared working copy, so pending ingredient edits
+  may accompany the standing save. The write is not filtered to nutrition
+  fields.
 - **Zero fabrication.** Do not invent servings, times, nutrition, images,
   ingredients or instructions when source data is absent.
 
@@ -99,6 +102,10 @@ The important runtime rule is that Bun's explicit trusted-dependency list does
 not include Electron, so the Electron binary may be absent after install. Do not
 broaden that list or change `package.json`; install the pinned runtime
 explicitly when it is missing.
+
+Before launching the packaged binary, complete the sandbox-helper preparation in
+[Launch with the sandbox intact](Getting-Started#5-launch-with-the-sandbox-intact).
+Do not launch with `--no-sandbox` or run the application as root.
 
 ```bash
 bun install --frozen-lockfile

@@ -97,7 +97,13 @@ explicitly enable a scoped, revocable standing nutrition authorization. When
 enabled, eligible analyzed nutrition can be applied and persisted through the
 canonical write path without a separate per-result Apply or Save. Validation,
 unresolved choices, conflicts, stale state, revocation and a "do not save"
-instruction still constrain it. See [[Nutrition]].
+instruction still constrain it.
+
+In the current development build, Advanced Nutrition can operate on a shared
+recipe working copy. Pending ingredient edits in that copy may be included in
+the standing save. If you want to keep unrelated changes unsaved, disable
+standing nutrition authorization and review the complete working recipe before
+choosing Save. See [[Nutrition]].
 
 ### Does AI invent nutrition data?
 

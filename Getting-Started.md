@@ -111,7 +111,6 @@ bun run build
 node scripts/build-desktop-native.mjs
 test -f desktop/native/tkc_vault.node
 npm run desktop:package
-./desktop-dist/TheKitchenCodex-linux-x64/TheKitchenCodex
 ```
 
 The native Vault helper is platform- and architecture-specific and is generated
@@ -120,6 +119,62 @@ it runs the repository script and does not install a second dependency tree. See
 the repository's
 [desktop guide](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/desktop/README.md)
 for the security boundary and packaging details.
+
+Before launching, complete the sandbox preparation in
+[Launch with the sandbox intact](#5-launch-with-the-sandbox-intact).
+
+### 5. Launch with the sandbox intact
+
+The packaged app includes Chromium's `chrome-sandbox` helper. On Ubuntu 24.04,
+unprivileged user namespaces are restricted for unconfined applications, so the
+packaged app may need a root-owned setuid helper to start with Chromium's sandbox
+enabled.
+
+On hosts where Chromium's sandbox already works, no helper change is required.
+Never respond to a sandbox failure by disabling the sandbox. Build and package as
+your regular user; only the helper installation below uses `sudo`.
+
+The verified CI prepares only the packaged helper files:
+
+```bash
+BUNDLE="$PWD/desktop-dist/TheKitchenCodex-linux-x64"
+test -f "$BUNDLE/chrome-sandbox"
+for helper in \
+  "$BUNDLE/chrome-sandbox" \
+  "$BUNDLE/resources/app/node_modules/electron/dist/chrome-sandbox"; do
+  if [ -f "$helper" ]; then
+    if [ -L "$helper" ]; then
+      echo "Refusing symlink sandbox helper: $helper" >&2
+      exit 1
+    fi
+    sudo chown root:root "$helper"
+    sudo chmod 4755 "$helper"
+    stat -c '%U:%G %a %n' "$helper"
+    test "$(stat -c '%U:%G %a' "$helper")" = "root:root 4755"
+  fi
+done
+```
+
+Use the helper shipped in the package you built or a trusted, verified package.
+Keep the package directory owned by your regular user and not writable by
+untrusted users. Apply the ownership and mode changes only to those two helper
+files; never recursively to the package directory. Verify each helper is a
+regular file inside the package; stop if the expected path is a symlink or has
+been replaced. Do not run this against an arbitrary downloaded bundle, a
+world-writable directory, or a directory another user can modify.
+
+Launch as your regular user, not with `sudo`:
+
+```bash
+./desktop-dist/TheKitchenCodex-linux-x64/TheKitchenCodex
+```
+
+Do not use `--no-sandbox`, do not use `--disable-setuid-sandbox` as a blanket
+workaround, and do not weaken system-wide namespace or security settings. This
+Ubuntu procedure is not universal; other distributions may use a different
+sandbox packaging model, so follow their verified Electron/Chromium guidance.
+The reference is the verified CI step in
+[`desktop-linux.yml`](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/.github/workflows/desktop-linux.yml#L149-L169).
 
 ## First launch: starter collection or your own Vault
 

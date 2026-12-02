@@ -72,7 +72,10 @@ membership, deterministic calculation, nutrition provenance, image
 authorization and persistence. Recipe edits and image operations remain
 explicit-Save workflows. Nutrition is manual by default; an explicitly enabled,
 scoped standing nutrition authorization can apply and save eligible analyzed
-results without a separate per-result approval. Missing facts stay missing.
+results without a separate per-result approval. In the current development
+build, that save can include pending ingredient edits from a shared working
+copy, so review the complete working recipe before enabling the grant or
+choosing Save. Missing facts stay missing.
 
 > **Availability:** SHISO is on current `main` and in native development
 > builds. It is **not** part of the published v0.9.0 release.
@@ -98,7 +101,7 @@ results without a separate per-result approval. Missing facts stay missing.
 |---|---|
 | **Local-first** | Recipes live in a real folder you control. Cloud synchronization is not part of the current product. |
 | **Portable** | Markdown and YAML remain the source of truth. If you left the app, your recipes would still be readable. |
-| **Explicit changes** | The app does not silently rewrite your Vault. Recipe edits and image operations are saved when you choose. Nutrition is manual by default; an optional scoped standing grant can apply and save eligible analyzed nutrition without a separate per-result approval. |
+| **Explicit changes** | The app does not silently rewrite your Vault. Recipe edits and image operations are saved when you choose. Nutrition is manual by default; an optional scoped standing grant can apply and save eligible analyzed nutrition without a separate per-result approval. In the current development build, that save can include pending edits from a shared working copy. |
 | **No invented facts** | Missing servings, times, ingredients or nutrition stay missing rather than becoming plausible-looking guesses. |
 | **AI is optional** | Core recipe management works without AI. AI features depend on a configured provider, model, credential and entitlement. |
 

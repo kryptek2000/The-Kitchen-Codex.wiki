@@ -152,13 +152,24 @@ automatically** — the scoped standing nutrition authorization. When enabled:
   and an explicit "do not save" instruction remain authoritative constraints.
 - Revoking the authorization prevents future authorized operations under the
   implemented lifecycle.
-- It applies only to nutrition. Unrelated recipe edits and image operations
-  retain separate authorization requirements.
+- It is a nutrition authorization, not a general recipe-edit authorization.
+  Image operations keep their own authorization requirements.
 - It is **not** unrestricted AI access to user data. It is a narrow persistence
   grant for eligible nutrition results.
 
 This is the only standing write authorization in the nutrition path. It is
 opt-in, scoped and reversible.
+
+### Shared working copy and pending edits
+
+In the current development build, Advanced Nutrition can operate on a shared
+recipe working copy. If that copy contains pending ingredient edits, those edits
+may be included in the standing save. This is current behavior, not a general
+recipe-edit authorization.
+
+If you want to keep unrelated changes unsaved, disable standing nutrition
+authorization and review the complete working recipe before choosing Save. A
+manual save can still include other pending changes.
 
 ## Basic vs Advanced on current `main`
 

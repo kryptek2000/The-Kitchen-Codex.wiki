@@ -25,7 +25,7 @@ nutrition review have different authorization and persistence rules.
   <img src="https://raw.githubusercontent.com/kryptek2000/The-Kitchen-Codex/main/public/images/screenshots/shiso-chat.png" alt="SHISO Chat workspace in its empty state" width="820">
 </p>
 
-<p align="center"><em>SHISO Chat in its empty state. No live AI exchange is depicted. Nutrition persistence is manual by default; if you enable the scoped standing nutrition authorization, eligible analyzed nutrition can be applied and saved without a separate per-result Apply or Save.</em></p>
+<p align="center"><em>SHISO Chat in its empty state. No live AI exchange is depicted. Nutrition persistence is manual by default; if you enable the scoped standing nutrition authorization, eligible analyzed nutrition can be applied and saved without a separate per-result Apply or Save, and pending edits in a shared working copy may be included.</em></p>
 
 ## What Chat can help with
 
@@ -96,10 +96,17 @@ Nutrition has one deliberate exception:
   and an explicit "do not save" instruction remain authoritative constraints.
 - Revoking it prevents future authorized operations under the implemented
   lifecycle.
-- It applies only to nutrition. Unrelated recipe edits and image operations
-  retain separate authorization requirements.
+- It is a nutrition authorization, not a general recipe-edit authorization.
+  Image operations keep their own authorization requirements.
 - It is **not** unrestricted AI access to user data. It is a narrow persistence
   grant for eligible nutrition results.
+
+**Shared working copy:** In the current development build, Advanced Nutrition can
+operate on a shared recipe working copy. If that copy contains pending ingredient
+edits, those edits may be included in the standing save. If you want to keep
+unrelated changes unsaved, disable standing nutrition authorization and review
+the complete working recipe before choosing Save. A manual save can still
+include other pending changes.
 
 See [[Nutrition]] for the full Basic and Advanced distinction.
 
