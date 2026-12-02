@@ -103,9 +103,11 @@ not include Electron, so the Electron binary may be absent after install. Do not
 broaden that list or change `package.json`; install the pinned runtime
 explicitly when it is missing.
 
-Before launching the packaged binary, complete the sandbox-helper preparation in
+Packaging success does not prove a sandboxed launch. On Ubuntu 24.04, confirm the
+administrator-managed sandbox prerequisite in
 [Launch with the sandbox intact](Getting-Started#5-launch-with-the-sandbox-intact).
-Do not launch with `--no-sandbox` or run the application as root.
+If the required sandbox configuration is unavailable, stop; do not launch with
+`--no-sandbox` or run the application as root.
 
 ```bash
 bun install --frozen-lockfile
