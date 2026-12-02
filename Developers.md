@@ -47,8 +47,12 @@ Important boundaries:
   them to the renderer or write them into a Vault.
 - **SSRF protection is mandatory.** Web import and image fetch paths use DNS
   pinning, private/loopback/metadata blocking and redirect validation.
-- **Explicit saves.** Do not add silent writes for recipe, image or nutrition
-  changes.
+- **Explicit saves by default.** Recipe and image writes are explicit. Nutrition
+  is manual by default; the scoped standing nutrition authorization is the only
+  standing write exception. When enabled, eligible analyzed nutrition can be
+  applied and persisted without a separate per-result Apply or Save, subject to
+  validation, unresolved-choice, conflict, stale-state, revocation and
+  do-not-save constraints.
 - **Zero fabrication.** Do not invent servings, times, nutrition, images,
   ingredients or instructions when source data is absent.
 
@@ -89,21 +93,31 @@ Focused commands are shortcuts. Comprehensive CI remains authoritative.
 
 ## Native desktop build
 
+Native packaging is a development workflow, not a public installer. The verified
+CI-equivalent prerequisites and full setup sequence are in [[Getting Started]].
+The important runtime rule is that Bun's explicit trusted-dependency list does
+not include Electron, so the Electron binary may be absent after install. Do not
+broaden that list or change `package.json`; install the pinned runtime
+explicitly when it is missing.
+
 ```bash
 bun install --frozen-lockfile
+
+if [ ! -x node_modules/electron/dist/electron ]; then
+  node node_modules/electron/install.js
+fi
+test -x node_modules/electron/dist/electron
+
 bun run build
-bun run build:desktop:native
-bun run desktop:package
+node scripts/build-desktop-native.mjs
+test -f desktop/native/tkc_vault.node
+npm run desktop:package
 ./desktop-dist/TheKitchenCodex-linux-x64/TheKitchenCodex
 ```
 
-Prerequisites:
-
-- C++17 compiler (`g++` by default, or `CXX`);
-- Node N-API headers containing `node_api.h`;
-- Linux headers containing `openat2.h` (usually `linux-libc-dev`).
-
-Native packaging is a development workflow, not a public installer. See
+The native build requires a Node executable (Node 22 is the verified CI
+baseline), N-API headers containing `node_api.h`, Linux headers containing
+`openat2.h`, a C++17 compiler, and the Electron Linux runtime libraries. See
 [`desktop/README.md`](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/desktop/README.md)
 for the security model.
 

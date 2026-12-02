@@ -74,9 +74,9 @@ from a backup without risking the original.
 
 - **Managed Vault** — created on first save at
   `<Documents>/The Kitchen Codex/My Recipe Vault`.
-- **Existing Vault** — choose **Connect Vault → Live Directory Sync** and pick
-  the folder. The native folder picker is bridged to the same renderer adapter
-  used by the browser workflow.
+- **Existing Vault** — choose **Connect Vault → Live Directory Sync → Choose
+  Local Obsidian Vault Folder** and select the folder. The native folder picker
+  is bridged to the same renderer adapter used by the browser workflow.
 
 The desktop shell uses a descriptor-relative native filesystem helper. Every
 operation is anchored to the accepted Vault root; the renderer has no direct
@@ -85,8 +85,8 @@ Node, filesystem or child-process access.
 ### Browser
 
 - **Writable folder** — in a supported Chromium browser, choose **Connect Vault
-  → Select Vault Directory**. The File System Access API grants read/write
-  access to that folder.
+  → Live Directory Sync → Choose Local Obsidian Vault Folder**. The File System
+  Access API grants read/write access to that folder.
 - **Read-only import** — drop a folder or choose files. Nothing is written.
 
 Browser folder access is a Chromium feature. Firefox and Safari users can still

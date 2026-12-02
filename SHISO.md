@@ -25,7 +25,7 @@ nutrition review have different authorization and persistence rules.
   <img src="https://raw.githubusercontent.com/kryptek2000/The-Kitchen-Codex/main/public/images/screenshots/shiso-chat.png" alt="SHISO Chat workspace in its empty state" width="820">
 </p>
 
-<p align="center"><em>SHISO Chat in its empty state. No live AI exchange is depicted.</em></p>
+<p align="center"><em>SHISO Chat in its empty state. No live AI exchange is depicted. Nutrition persistence is manual by default; if you enable the scoped standing nutrition authorization, eligible analyzed nutrition can be applied and saved without a separate per-result Apply or Save.</em></p>
 
 ## What Chat can help with
 
@@ -79,19 +79,27 @@ This is the product's core rule:
 
 ## Saving and authorization
 
-Recipe edits, image operations and saves are **explicit-Save workflows**. SHISO
-cannot write to your Vault merely because a sentence sounds like approval.
+Recipe edits and image operations are **explicit-Save workflows**. SHISO cannot
+write a recipe or image to your Vault merely because a sentence sounds like
+approval.
 
-Nutrition has one additional, deliberate exception:
+Nutrition has one deliberate exception:
 
-- By default, Advanced Nutrition changes are reviewed and applied manually.
-- A user may separately enable a **scoped, revocable standing nutrition
-  authorization** for eligible analyzed results in the active Vault.
-- That grant is limited to nutrition, bound to the Vault and recipe identity,
-  and remains subject to conflict and unresolved-choice checks.
-- Revoking it stops future automatic nutrition writes.
-- A clear "do not save" instruction always wins.
-- Unrelated recipe edits and image operations remain separately authorized.
+- By default, Advanced Nutrition results are reviewed and applied manually.
+- A user may explicitly enable **Allow SHISO to manage and save nutrition
+  automatically** — a scoped, revocable standing nutrition authorization.
+- When enabled, eligible analyzed nutrition can be **applied and persisted
+  through the canonical write path without a separate per-result Apply or
+  Save**.
+- The grant is scoped to the **active recipe and Vault**.
+- Validation, unresolved ingredient choices, conflicts, stale state, revocation
+  and an explicit "do not save" instruction remain authoritative constraints.
+- Revoking it prevents future authorized operations under the implemented
+  lifecycle.
+- It applies only to nutrition. Unrelated recipe edits and image operations
+  retain separate authorization requirements.
+- It is **not** unrestricted AI access to user data. It is a narrow persistence
+  grant for eligible nutrition results.
 
 See [[Nutrition]] for the full Basic and Advanced distinction.
 
@@ -118,7 +126,9 @@ terms and privacy policy. The Kitchen Codex does not control that provider.
 
 - It does not invent recipes and present them as vault entries.
 - It does not turn an AI estimate into authenticated USDA data.
-- It does not silently overwrite a recipe, image or nutrition value.
+- It does not overwrite a recipe or image without explicit save authorization,
+  and it does not change nutrition except through manual Apply/Save or an
+  explicitly enabled standing nutrition grant.
 - It does not fabricate community ratings or aggregate opinions.
 - It does not make paid image calls without the required confirmation.
 - It does not replace the deterministic recipe, planning or nutrition

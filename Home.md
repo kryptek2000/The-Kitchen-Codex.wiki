@@ -26,7 +26,7 @@ not need Obsidian, or an existing recipe folder, to begin.
 | Track | Status |
 |---|---|
 | **Published release** | **v0.9.0** — explicit AI recipe images, verified-free recipe generation, licensed representative images, and the v0.9 nutrition safety repair. |
-| **Current `main`** | Ahead of v0.9.0: Signature Edition design, SHISO Chat and Create, the native Electron desktop shell, Advanced Nutrition development, and SEC-1 security hardening. |
+| **Current `main`** | Ahead of v0.9.0: Signature Edition design, SHISO Chat and Create, the native Electron desktop shell, pinned-USDA Basic Nutrition, Advanced Nutrition development, and SEC-1 security hardening. |
 | **Next flagship objective** | **The Kitchen Codex v1.0.0 — Signature Edition** is planned, not released. No date or public installer is announced. |
 | **Native Linux** | Owner-accepted development builds are produced from source. **No public desktop installer or download is currently offered.** |
 | **Other platforms** | Windows, macOS, mobile and hosted distributions are not currently offered. |
@@ -70,7 +70,9 @@ SHISO is designed around a clear trust boundary. SHISO interprets, asks,
 proposes and coordinates. Application code owns recipe identity, candidate
 membership, deterministic calculation, nutrition provenance, image
 authorization and persistence. Recipe edits and image operations remain
-explicit-Save workflows, and missing facts stay missing.
+explicit-Save workflows. Nutrition is manual by default; an explicitly enabled,
+scoped standing nutrition authorization can apply and save eligible analyzed
+results without a separate per-result approval. Missing facts stay missing.
 
 > **Availability:** SHISO is on current `main` and in native development
 > builds. It is **not** part of the published v0.9.0 release.
@@ -87,7 +89,7 @@ explicit-Save workflows, and missing facts stay missing.
 | 🗓️ **Plan meals** | Fill a seven-day week for breakfast, lunch and dinner from recipes you already have. |
 | 🛒 **Build shopping lists** | Turn planned meals into a categorized grocery list. |
 | ⏱️ **Cook from recipes** | A focused, large-type Cooking Mode with step-by-step instructions and per-step timers. |
-| 🧮 **Understand nutrition** | Deterministic Basic Nutrition from a pinned local USDA catalog, with clear coverage and provenance. |
+| 🧮 **Understand nutrition** | Current `main` adds deterministic Basic Nutrition from a pinned local USDA catalog; published v0.9.0 uses the earlier curated-local estimator. |
 | 🎨 **Make it yours** | Editorial themes, personal ratings, favorites, scaling and printable recipe cards. |
 
 ## Built on a simple trust boundary
@@ -96,7 +98,7 @@ explicit-Save workflows, and missing facts stay missing.
 |---|---|
 | **Local-first** | Recipes live in a real folder you control. Cloud synchronization is not part of the current product. |
 | **Portable** | Markdown and YAML remain the source of truth. If you left the app, your recipes would still be readable. |
-| **Explicit changes** | The app does not silently rewrite your Vault. Recipe edits and image operations are saved when you choose to save them. |
+| **Explicit changes** | The app does not silently rewrite your Vault. Recipe edits and image operations are saved when you choose. Nutrition is manual by default; an optional scoped standing grant can apply and save eligible analyzed nutrition without a separate per-result approval. |
 | **No invented facts** | Missing servings, times, ingredients or nutrition stay missing rather than becoming plausible-looking guesses. |
 | **AI is optional** | Core recipe management works without AI. AI features depend on a configured provider, model, credential and entitlement. |
 

@@ -139,8 +139,8 @@ The Kitchen Codex separates two image paths.
 - The Kitchen Codex does not include unlimited or free AI usage.
 - Provider charges are separate from The Kitchen Codex and are billed by the
   provider under its terms.
-- A configured key does not create product entitlement. Advanced Nutrition, for
-  example, is a separate product tier.
+- A configured key does not create product entitlement. On current `main`,
+  Advanced Nutrition, for example, is a separate product tier.
 - On a public deployment protected by `AI_ENDPOINT_TOKEN`, the current browser
   client cannot attach the bearer token. Those AI calls fail closed. Use a local
   development configuration or the native desktop path.

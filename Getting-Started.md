@@ -7,13 +7,17 @@ recipe. Everything below works without an account. AI is optional.
 > includes newer Signature Edition, SHISO and native desktop work. There is
 > **no public desktop installer** yet. You can run the web app from source, or
 > build the native Linux development app from source.
+>
+> **The default clone is current development source, not the v0.9.0 tag.** For
+> the published release's original setup instructions, see the
+> [tagged v0.9.0 README](https://github.com/kryptek2000/The-Kitchen-Codex/blob/v0.9.0/README.md#-local-installation--setup-standalone).
 
 ## Choose how to run it
 
 | Path | Best for | What you need |
 |---|---|---|
 | **Web app from source** | Trying the product quickly, development, Chromium-based browsing | Git, Bun, a current Chromium browser for folder access |
-| **Native Linux development build** | A real local Vault, native folder picker, desktop integration | Git, Bun, a C++17 compiler, Node N-API headers, Linux `openat2.h` headers |
+| **Native Linux development build** | A real local Vault, native folder picker, desktop integration | Git, Bun, Node 22, a C++17 compiler, N-API headers, Linux `openat2.h` headers, Electron Linux runtime libraries |
 | **Existing Obsidian vault** | Reusing Markdown recipes you already own | A writable folder of Markdown recipe notes; Obsidian itself is optional |
 
 Windows, macOS, mobile and hosted distributions are **not currently offered**.
@@ -34,8 +38,8 @@ bun run dev
 Open <http://localhost:3000>.
 
 In a supported Chromium-based browser — Chrome, Edge, Brave or Arc — choose
-**Connect Vault → Select Vault Directory** to grant local folder access through
-the File System Access API.
+**Connect Vault → Live Directory Sync → Choose Local Obsidian Vault Folder** to
+grant local folder access through the File System Access API.
 
 > Firefox and Safari do not provide the same writable folder-access workflow.
 > You can still use the read-only folder upload described below.
@@ -43,23 +47,77 @@ the File System Access API.
 ## Build the native Linux app
 
 Native packaging is a development workflow today, **not a public installer**.
+The verified native CI runs on Ubuntu 24.04 with Node 22.
 
-Prerequisites:
+### 1. Install the system prerequisites
 
-- a C++17 compiler (`g++` by default, or `CXX`);
-- Node N-API headers containing `node_api.h`;
-- Linux headers containing `openat2.h` (usually `linux-libc-dev`).
+Ubuntu 24.04 package names used by the desktop CI:
 
 ```bash
-bun install --frozen-lockfile
+sudo apt-get update
+sudo apt-get install -y build-essential linux-libc-dev xvfb xauth \
+  libnss3 libgbm1 libgtk-3-0t64 libatk-bridge2.0-0t64 libasound2t64
+test -f /usr/include/linux/openat2.h
+g++ --version
+```
+
+`libnss3`, `libgbm1`, `libgtk-3-0t64`, `libatk-bridge2.0-0t64` and
+`libasound2t64` are Electron Linux runtime dependencies. `xvfb` and `xauth` are
+used by the CI smoke test. Other distributions need equivalent packages.
+
+### 2. Use a Node executable and locate N-API headers
+
+The native scripts call `node` directly. Node 22 is the verified native CI
+baseline.
+
+```bash
+node --version
+NODE_HEADERS="$(node -p 'require("node:path").join(require("node:path").dirname(process.execPath), "..", "include", "node")')"
+test -f "$NODE_HEADERS/node_api.h"
+export TKC_NODE_HEADERS="$NODE_HEADERS"
+```
+
+If the headers live elsewhere, set `TKC_NODE_HEADERS` to the directory
+containing `node_api.h`.
+
+### 3. Install dependencies and the Electron runtime
+
+The repository's explicit Bun trusted-dependency list does not include Electron,
+so the Electron binary can be absent after `bun install`. Use the CI-equivalent
+conditional installer. **Do not add Electron to the trust list or change
+`package.json`.**
+
+```bash
+ELECTRON_SKIP_BINARY_DOWNLOAD=1 ONNXRUNTIME_NODE_INSTALL_CUDA=skip \
+  bun install --frozen-lockfile
+
+if [ ! -x node_modules/electron/dist/electron ]; then
+  node node_modules/electron/install.js
+fi
+test -x node_modules/electron/dist/electron
+test -f node_modules/electron/dist/chrome-sandbox
+test -f node_modules/electron/dist/resources/default_app.asar
+test -f node_modules/electron/dist/icudtl.dat
+node -p "require('./node_modules/electron/package.json').version"
+```
+
+The reported version must match the `electron` pin in `package.json` — **45.3.2**
+at this baseline. Verify the binary before packaging.
+
+### 4. Build and package
+
+```bash
 bun run build
-bun run build:desktop:native
-bun run desktop:package
+node scripts/build-desktop-native.mjs
+test -f desktop/native/tkc_vault.node
+npm run desktop:package
 ./desktop-dist/TheKitchenCodex-linux-x64/TheKitchenCodex
 ```
 
 The native Vault helper is platform- and architecture-specific and is generated
-during the build. See the repository's
+during the build. `npm run desktop:package` is the packaging command used by CI;
+it runs the repository script and does not install a second dependency tree. See
+the repository's
 [desktop guide](https://github.com/kryptek2000/The-Kitchen-Codex/blob/main/desktop/README.md)
 for the security boundary and packaging details.
 
@@ -84,9 +142,9 @@ own recipe is then written through the same canonical save path.
 
 ### 2. Connect an existing folder
 
-Use **Connect Vault → Live Directory Sync** in the native app, or **Select Vault
-Directory** in a Chromium browser. The app reads the folder in place and writes
-changes back to your files.
+Use **Connect Vault → Live Directory Sync → Choose Local Obsidian Vault Folder**
+in both the native app and a Chromium browser. The app reads the folder in place
+and writes changes back to your files.
 
 Existing Vaults are **not** automatically seeded or migrated. You can save an
 individual starter recipe, or use the optional **Add the Signature Nine** action
@@ -171,7 +229,7 @@ See [[Kitchen Intelligence]] for providers, credentials and costs, and
 |---|---|
 | Do I need an account? | No, not for local recipe management. |
 | Do I need Obsidian? | No. It is an optional compatibility path. |
-| Does it work offline? | Core recipe, planning, cooking and Basic Nutrition work locally. Web import and AI need a network and provider. |
+| Does it work offline? | Core recipe, planning and cooking work locally. Current `main` Basic Nutrition is local and AI-free. Web import and AI need a network and provider. |
 | Is there a public installer? | Not yet. Native Linux builds are produced from source. |
 | Is v1.0.0 out? | No. It is the planned next flagship objective, with no announced date. |
 

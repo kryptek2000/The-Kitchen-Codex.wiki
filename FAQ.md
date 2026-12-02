@@ -91,17 +91,22 @@ v0.9.0 predates it; v0.9.0 users may see the earlier Ask My Kitchen surface.
 
 ### Does AI write to my Vault automatically?
 
-No, not by default. Recipe edits, image operations and saves are explicit-Save
-workflows. Advanced Nutrition has one narrow exception: a user may explicitly
-enable a scoped, revocable standing nutrition authorization for eligible
-analyzed results. See [[Nutrition]].
+No, not by default. Recipe edits and image operations are explicit-Save
+workflows. Advanced Nutrition has one deliberate exception: a user may
+explicitly enable a scoped, revocable standing nutrition authorization. When
+enabled, eligible analyzed nutrition can be applied and persisted through the
+canonical write path without a separate per-result Apply or Save. Validation,
+unresolved choices, conflicts, stale state, revocation and a "do not save"
+instruction still constrain it. See [[Nutrition]].
 
 ### Does AI invent nutrition data?
 
-No. Basic Nutrition is deterministic and local. Advanced Nutrition may use AI to
-interpret difficult wording, but authenticated USDA data, validation,
-calculation, provenance and persistence remain deterministic. Estimates are
-labelled and never presented as USDA facts.
+No. Published v0.9.0 uses manual and legacy nutrition plus a curated-local
+deterministic-first estimator, with an eligible AI-provider fallback when
+coverage is insufficient. Current `main` adds pinned-USDA Basic Nutrition
+(AI-free) and Advanced Nutrition review. In both cases, estimates are labelled
+and machine output is not given fabricated authority; current `main`
+additionally keeps authenticated USDA data distinct from AI estimates.
 
 ### Why is AI unavailable?
 
@@ -128,9 +133,12 @@ rather than falling back to paid API usage. See [[Kitchen Intelligence]].
 
 ### What is the difference between Basic and Advanced Nutrition?
 
-**Basic** is deterministic, local and AI-free, built on a pinned USDA catalog.
-**Advanced** adds a review/edit workspace for difficult ingredient wording,
-portions and unresolved matches. Advanced is a development capability on current
+On current `main`, **Basic** is deterministic, local and AI-free, built on a
+pinned USDA catalog. **Advanced** adds a review/edit workspace for difficult
+ingredient wording, portions and unresolved matches, with manual Apply/Save by
+default or an explicitly enabled standing nutrition authorization. Published
+v0.9.0 predates this split and uses the earlier manual/legacy and curated-local
+estimator described above. Advanced is a development capability on current
 `main`, not part of published v0.9.0. See [[Nutrition]].
 
 ### Is nutrition information medical advice?
@@ -140,17 +148,19 @@ health condition. Consult a qualified professional for health advice.
 
 ### Why does a recipe show partial nutrition?
 
-Because some ingredient lines could not be resolved confidently. The app keeps
-resolved, qualitative and unresolved lines distinguishable and never presents a
-partial subtotal as a complete recipe total.
+On current `main`, Basic Nutrition keeps resolved, qualitative and unresolved
+lines distinguishable and never presents a partial subtotal as a complete recipe
+total. Published v0.9.0 does not have the same labelled partial-subtotal save
+flow; see the release distinction in [[Nutrition]].
 
 ## Cooking and personalization
 
 ### Does Cooking Mode have timers?
 
-Yes. Cooking Mode supports per-step timers and custom timers. Current `main` also
-adds optional read-aloud; the native Heart voice is experimental and disabled by
-default. See [[Everyday Cooking]].
+Yes. Cooking Mode supports per-step timers and custom timers, and system
+read-aloud is available in published v0.9.0 where the browser or operating system
+provides a speech engine. Current `main` adds the optional native Heart voice,
+which is experimental and disabled by default. See [[Everyday Cooking]].
 
 ### Are ratings community averages?
 

@@ -32,9 +32,14 @@ The current public release includes:
 - **Licensed representative images** — Openverse/Wikimedia search under a closed
   reusable-license allowlist, with attribution and local protected thumbnails.
 - **Nutrition safety repair** — no fabricated algorithmic nutrition authority;
-  untrusted machine nutrition is not saved automatically.
+  untrusted machine nutrition is not saved automatically. Manual and legacy
+  nutrition remains readable and editable.
 - **Core workspace** — Recipe Vault, web import, Meal Planner, Shopping List,
-  Cooking Mode, scaling, Recipe Card Studio and deterministic Basic Nutrition.
+  Cooking Mode with timers and system read-aloud, scaling and Recipe Card
+  Studio.
+- **Nutrition estimation** — a curated-local deterministic-first estimator, with
+  an eligible AI-provider fallback when deterministic coverage is insufficient
+  and an offline algorithmic fallback after that.
 - **AI Studio and BYOK** — provider/model selection and session-scoped
   credentials.
 
@@ -50,12 +55,18 @@ part of the published v0.9.0 release**:
   typography, the Signature Nine starter collection and responsive Vault
   surfaces.
 - **SHISO Chat and Create** — one companion across conversation and recipe
-  creation, with bounded device-local history and explicit save authorization.
+  creation, with bounded device-local history and explicit recipe/image save
+  authorization.
 - **Native Electron desktop foundation** — a thin secure shell, context-isolated
   preload, descriptor-relative native Vault helper and managed My Recipe Vault.
+- **Basic Nutrition** — pinned USDA FoodData Central calculation, deterministic
+  ingredient/portion resolution, disclosed coverage and explicit
+  **Save to Recipe Markdown** / **Save labeled partial subtotal** controls.
 - **Advanced Nutrition** — authenticated USDA review, deterministic calculation,
   manual Apply/Save by default and an optional scoped standing nutrition
-  authorization.
+  authorization. When enabled, eligible analyzed nutrition can be applied and
+  persisted without a separate per-result Apply or Save, subject to validation,
+  conflict, stale-state, revocation and do-not-save constraints.
 - **Personal ratings** — 1–5, stored with the recipe, never a community average.
 - **Experimental Heart voice** — optional local read-aloud in Cooking Mode.
 - **Security hardening** — SEC-1 runtime authority, stricter CSP, IPv6 SSRF
